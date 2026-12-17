@@ -1,0 +1,20 @@
+.timetable .timetable-scroll { overflow-x: auto; max-width: 100%; }
+.timetable table { width: 100%; border-collapse: collapse; min-width: 520px; }
+
+.timetable th,
+.timetable td {
+  text-align: left;
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+}
+
+.timetable th { font-weight: 500; color: var(--muted); font-size: 0.95rem; }
+.timetable .timetable-class { font-weight: 500; }
+.timetable tbody tr { transition: background 0.2s ease; }
+.timetable tbody tr.on { background: var(--tint); }
+.timetable tbody tr.on td:first-child { padding-left: 12px; box-shadow: inset 3px 0 0 var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .timetable tbody tr { transition: none; }
+}

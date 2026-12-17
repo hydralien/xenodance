@@ -1,0 +1,66 @@
+.morph-classes {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+  padding: 24px 0 40px;
+}
+
+.morph-classes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.morph-classes li {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.morph-classes button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 16px 14px 0;
+  cursor: pointer;
+  font-family: var(--body-font-family);
+  color: var(--text-color);
+  transition: padding-left 0.2s ease;
+}
+
+.morph-classes button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.morph-classes button:hover { padding-left: 8px; }
+
+.morph-classes button[aria-pressed='true'] {
+  padding-left: 14px;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.morph-classes .morph-name { font-weight: 500; font-size: 1.2rem; letter-spacing: -0.01em; }
+.morph-classes button[aria-pressed='true'] .morph-name { color: var(--accent); }
+.morph-classes .morph-when { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
+.morph-classes .morph-blurb { margin: 20px 0 0; min-height: 3.2em; max-width: 46ch; }
+
+.morph-classes .morph-stage { display: flex; justify-content: center; }
+.morph-classes .morph-stage svg { width: min(100%, 440px); height: auto; display: block; }
+.morph-classes .morph-stage path { fill: var(--accent); }
+
+@media (width < 820px) {
+  .morph-classes { grid-template-columns: 1fr; gap: 40px; }
+  .morph-classes .morph-stage { order: -1; }
+  .morph-classes .morph-stage svg { width: min(78%, 320px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-classes button { transition: none; }
+}

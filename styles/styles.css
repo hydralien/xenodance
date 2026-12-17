@@ -12,19 +12,23 @@
 
 :root {
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: #f4f6f8;
+  --light-color: #eaeef2;
+  --dark-color: #5a636e;
+  --text-color: #15181c;
+  --link-color: #2f4bff;
+  --link-hover-color: #1d33c7;
+  --accent: #2f4bff;
+  --muted: #5a636e;
+  --line: #dadfe5;
+  --tint: rgb(47 75 255 / 8%);
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: 'Bricolage Grotesque', 'Helvetica Neue', arial, sans-serif;
+  --heading-font-family: var(--body-font-family);
 
   /* body sizes */
-  --body-font-size-m: 22px;
+  --body-font-size-m: 17px;
   --body-font-size-s: 19px;
   --body-font-size-xs: 17px;
 
@@ -38,6 +42,8 @@
 
   /* nav height */
   --nav-height: 64px;
+
+  color-scheme: light dark;
 }
 
 /* fallback fonts */
@@ -56,7 +62,7 @@
 @media (width >= 900px) {
   :root {
     /* body sizes */
-    --body-font-size-m: 18px;
+    --body-font-size-m: 17px;
     --body-font-size-s: 16px;
     --body-font-size-xs: 14px;
 
@@ -77,7 +83,8 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 body.appear {
@@ -323,3 +330,40 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/* Xynomorph Dancing School */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #0f1114;
+    --light-color: #181b20;
+    --dark-color: #98a1ad;
+    --text-color: #eef0f3;
+    --link-color: #7f95ff;
+    --link-hover-color: #a5b4ff;
+    --accent: #7f95ff;
+    --muted: #98a1ad;
+    --line: #272c33;
+    --tint: rgb(127 149 255 / 13%);
+  }
+}
+
+main h1 {
+  font-size: clamp(2.7rem, 6.4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  margin: 0 0 24px;
+}
+
+main h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+main p { max-width: 52ch; }
+main .section + .section { border-top: 1px solid var(--line); }
+main .section > div { padding-block: 24px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
